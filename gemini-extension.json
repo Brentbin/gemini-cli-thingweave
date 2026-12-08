@@ -1,0 +1,10 @@
+{
+  "name": "thingweave",
+  "version": "0.1.0",
+  "description": "Plan hardware projects across sessions. Save requirements and research with sources, draft a bill of materials, and look up prototype and US FCC guides. Project work uses the signed-in account and its authorized projects. Purchasing, payment and manufacturing are outside the service.",
+  "mcpServers": {
+    "thingweave": {
+      "httpUrl": "https://thingweave.com/mcp"
+    }
+  }
+}
