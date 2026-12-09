@@ -1,7 +1,7 @@
 {
   "name": "thingweave",
-  "version": "0.1.0",
-  "description": "Plan hardware projects across sessions. Save requirements and research with sources, draft a bill of materials, and look up prototype and US FCC guides. Project work uses the signed-in account and its authorized projects. Purchasing, payment and manufacturing are outside the service.",
+  "version": "0.3.0",
+  "description": "Plan hardware feasibility projects across sessions. Save requirements and sourced research, draft BOM/build plans, track Topology 1 external compute experiments, and look up prototype and US FCC guides. Formal quoting, parts procurement, manufacturing, payment, and engineering sign-off are explicitly out of scope.",
   "mcpServers": {
     "thingweave": {
       "httpUrl": "https://thingweave.com/mcp"
