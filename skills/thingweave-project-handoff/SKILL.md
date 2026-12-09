@@ -61,13 +61,21 @@ Attachments are strictly restricted to **UTF-8 plain-text `.txt` files, max 5 Mi
 4. After the user confirms approval, encode the exact file as base64 and call `attachment_upload` (`{ connection_id, attachment_id, content_base64 }`). Note that changing the file content requires a new `attachments_prepare` and web approval. Read back uploaded content anytime via `attachment_get` (`{ connection_id, attachment_id }`).
    用户批准后，调用 `attachment_upload` 上传 base64 内容（若文件内容变更须重新登记并批准），之后可通过 `attachment_get` 读回。
 
-## 4. Open Cases & Error Recovery · 工单提交与异常恢复
+## 4. External Compute & Experiment Handoff (Topology 1) · 拓扑一外部计算与实验接续
 
-- **Cases (`case_open`)**: pass `connection_id`, `kind` (`"question" | "change" | "cancel" | "acceptance_defect" | "aftercare"`), `description`, and `request_key`. Opening a case creates a pending record only — it does not cancel commitments, trigger refunds, or claim resolution.
-  **工单（`case_open`）**：仅创建待处理记录，不代表取消生效、退款到账或验收问题已解决。
+ThingWeave supports **Topology 1** external compute, simulation, and calibration paired with `colab-mcp` (`https://colaboratory.googleapis.com/mcp`) or a user-verified device (`executor: "agent_colab" | "verified_device"`). ThingWeave **never** collects, stores, or proxies Google Colab OAuth tokens, API keys, or device credentials.
+
+- **Read tools (`read` scope)**: `compute_tasks_list` (filter by `status`, `executor`, `input_asset_id`) and `compute_task_get` (full spec, `execution_meta`, and linked `result_asset_id`).
+- **Write tools (`compute:write` scope)**: `compute_task_submit` (persist a task and get `task_id`), `compute_task_update` (report `running` or `failed`), and `experiment_result_submit` (persist structured `experiment_result` assets with metrics, artifacts, counterevidence, and unknowns).
+- **Boundaries**: Formal quoting, parts procurement, manufacturing, payment, and engineering sign-off are explicitly excluded. All compute tasks and experiment results are structural workspace records only (`untrusted_content: true`, `engineering_verified: false`, `certification_status: "not_certified"`).
+
+## 5. Open Cases & Error Recovery · 工单提交与异常恢复
+
+- **Cases (`case_open`)**: pass `connection_id`, `kind` (`"question" | "change" | "cancel" | "acceptance_defect" | "aftercare"`), `description`, and `request_key`. Opening a case creates a pending workspace note only — it does not cancel commitments, trigger refunds, or claim engineering acceptance.
+  **工单（`case_open`）**：仅创建待处理工作区记录，不代表商业取消、退款到账或工程验收通过。
 - **Optimistic Lock Conflict (`409`)**: preserve your unsaved input, call `project_get` to inspect the latest `version` and remote edits, reconcile differences, and retry with a new `request_key` if the payload changed (reuse the same `request_key` only when replaying an identical timed-out/lost request).
   **乐观锁冲突（`409`）**：保留未保存输入，调用 `project_get` 读取最新 `version` 与改动，合并冲突后再提交（内容有变化须使用新 `request_key`）。
-- **Missing OAuth Scope (`403 insufficient_scope`)**: if `asset_export` (requires `export`), write tools (`project:write`), or attachment tools (`attachment:write`) return HTTP `403 insufficient_scope`, inform the user which scope was unchecked on `/authorize` and direct them to `https://thingweave.com/oauth/grants` or `https://thingweave.com/account` to re-authorize. Never bypass or fabricate completion.
-  **权限范围不足（`403 insufficient_scope`）**：明确告知用户缺少哪个 scope（例如授权页取消勾选了 `export`），引导至 `https://thingweave.com/oauth/grants` 或 `https://thingweave.com/account` 重新授权，不得绕过或虚构完成。
+- **Missing OAuth Scope (`403 insufficient_scope`)**: if `asset_export` (requires `export`), project write tools (`project:write`), attachment tools (`attachment:write`), or compute write tools (`compute_task_submit`, `compute_task_update`, `experiment_result_submit` — require `compute:write`) return HTTP `403 insufficient_scope`, inform the user which scope was unchecked on `/authorize` and direct them to `https://thingweave.com/oauth/grants` or `https://thingweave.com/account` to re-authorize. Never bypass or fabricate completion.
+  **权限范围不足（`403 insufficient_scope`）**：明确告知用户缺少哪个 scope（例如授权页取消勾选了 `export`、`project:write`、`attachment:write` 或 `compute:write`），引导至 `https://thingweave.com/oauth/grants` 或 `https://thingweave.com/account` 重新授权，不得绕过或虚构完成。
 - **Revoked Connection / Token (`401` or `403`)**: if a token or project connection was revoked, tell the user to re-connect at `https://thingweave.com/account` (or re-authenticate `/mcp` in the connected MCP client) rather than borrowing another account or creating duplicate projects.
   **授权或连接已撤销（`401` / `403`）**：提示用户在 `https://thingweave.com/account` 重新授权或在当前 MCP 客户端重新登录，勿借用他人账户或重复建档。
