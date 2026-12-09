@@ -2,6 +2,22 @@
 
 A ThingWeave client integration for hardware feasibility and project planning. It includes three skills for feasibility research, design-stage guidance, and project handoff.
 
+## Quick install (CLI)
+
+Connect the hosted Streamable HTTP MCP server directly:
+
+```bash
+# Full workspace (Google OAuth 2.1)
+gemini mcp add --transport http thingweave https://thingweave.com/mcp
+
+# Optional: public hardware guides only (read-only, no sign-in)
+gemini mcp add --transport http thingweave-public https://thingweave.com/mcp/public
+```
+
+Then run `/mcp auth thingweave` in a Gemini CLI session when sign-in is required.
+
+## Extension ZIP installation (fallback)
+
 Extract this ZIP into a folder named `thingweave`. From its parent, run `gemini extensions install ./thingweave`, review the permissions, and restart the CLI. Run `gemini extensions list` to inspect the installed extension and `/mcp auth thingweave` in a Gemini CLI session when sign-in is required.
 
 ## Connect your workspace
