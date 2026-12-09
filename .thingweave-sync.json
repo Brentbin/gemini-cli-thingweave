@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "sourceRepo": "Brentbin/thingweave",
+  "target": "gemini-cli-thingweave",
+  "requiredClientFiles": [
+    "gemini-extension.json",
+    "README.md"
+  ],
+  "managedDirectories": [
+    "skills"
+  ],
+  "files": {
+    "LICENSE": "6df88eb0f9653efa7751091d5894dd1769349d2093f575efa24565853271e914",
+    "assets/logo.svg": "30852dc319010163b04e3c46e5c1d886920c7d27d3345fa426b8663388a92ba2",
+    "skills/thingweave-certification-and-stages/SKILL.md": "75aa8230d3bd165a33fbc0443428dffde43aaecb2b76e214e069d0fb7b26f7f3",
+    "skills/thingweave-hardware-feasibility/SKILL.md": "d9fc3e5b420836f6a48a7a755ef534bdc811790796b08a34001129d273a224b7",
+    "skills/thingweave-project-handoff/SKILL.md": "43c8987c9636c35e40e33f6c06c2c1d22d24a703e4fb4b241c982e4006c31a97"
+  }
+}
