@@ -5,7 +5,7 @@ description: Look up ThingWeave's published hardware guides, US FCC certificatio
 
 # ThingWeave US FCC Guidance & Hardware Stage Checklists · 美国 FCC 认证与阶段清单
 
-The six read-only tools cover published hardware guides and Seeed XIAO reference specifications. Use `search_dev_boards` and `get_dev_board_spec` to filter board profiles and check one model by board ID or SKU.
+The eight read-only tools cover published hardware guides and Seeed XIAO reference specifications. Use `search_dev_boards` and `get_dev_board_spec` to filter board profiles and check one model by board ID or SKU. Use `search_compatible_sensors` for DFRobot electrical compatibility and `recommend_iot_cloud_stack` to compare ThingsBoard and open-source MQTT options.
 
 六个只读工具提供已发布的硬件指南和 Seeed XIAO 参考板卡规格。使用 `search_dev_boards` 筛选型号，再用 `get_dev_board_spec` 按型号 ID 或 SKU 核对规格。
 
@@ -13,7 +13,7 @@ The six read-only tools cover published hardware guides and Seeed XIAO reference
 
 - **Via `/mcp` (configured in this plugin)**: after OAuth sign-in (`read` scope), `search_guides`, `get_guide`, `certification_path`, `hardware_stage_checklist`, `search_dev_boards`, and `get_dev_board_spec` are automatically available in `tools/list` and `tools/call` without extra scopes.
   **通过 `/mcp`（本插件默认配置）**：完成 OAuth 登录（`read` 范围）后，即可使用全部 6 个硬件指南与 Seeed XIAO 板卡工具，无需额外权限。
-- **Via `/mcp/public` (standalone unauthenticated endpoint)**: `https://thingweave.com/mcp/public` (POST JSON-RPC) serves the same six read-only tools with no login required and never touches private accounts or projects.
+- **Via `/mcp/public` (standalone unauthenticated endpoint)**: `https://thingweave.com/mcp/public` (POST JSON-RPC) serves the same eight read-only tools with no login required and never touches private accounts or projects.
   **通过 `/mcp/public`（免登录公开端点）**：`https://thingweave.com/mcp/public`（POST JSON-RPC）提供相同的 6 个硬件指南与 Seeed XIAO 板卡工具，无需登录，也不访问私有项目或账户。
 
 ## Disclaimers & Boundaries · 重要免责与边界
