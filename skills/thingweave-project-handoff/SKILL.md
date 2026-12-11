@@ -1,6 +1,6 @@
 ---
 name: thingweave-project-handoff
-description: Resume an existing ThingWeave hardware project across sessions or agents, inspect context_history, save structured context_checkpoint records, prepare/upload UTF-8 .txt attachments with per-file SHA-256 web approval, open cases via case_open, and resolve 409 conflicts or 403 insufficient_scope errors. 跨会话或跨 Agent 恢复 ThingWeave 项目、记录上下文检查点、处理 .txt 附件上传授权与 409/403 恢复。
+description: Resume authorized projects and export region-aware BOM assessments with saved context, decisions and source-backed compatibility checks. 跨会话恢复需求、决策与证据，按收货国导出 BOM 参考评估。
 ---
 
 # ThingWeave Project Handoff, Checkpoints & Attachments · 项目接续、检查点与附件流程
@@ -8,6 +8,8 @@ description: Resume an existing ThingWeave hardware project across sessions or a
 Use this skill when resuming an existing ThingWeave project in a new chat/agent, saving structured context checkpoints, uploading `.txt` reference files, opening change/issue cases, or recovering from `409` / `403` responses.
 
 在新会话或跨 Agent 接续现有 ThingWeave 项目、保存上下文检查点、上传 `.txt` 附件、提交变更/问题工单或处理 `409` / `403` 异常时使用本技能。
+
+Re-run `waypath_next` with the current shipping country, budget or lead time when these change. 约束变化时直接重评已有 BOM。
 
 ## 1. Resume Without Guesswork · 准确恢复项目上下文
 
