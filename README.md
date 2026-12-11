@@ -1,6 +1,6 @@
 # ThingWeave for Gemini CLI
 
-A ThingWeave (`0.5.0`) client integration for hardware feasibility and project planning. It includes three skills for feasibility research, design-stage guidance, and project handoff (including Topology 1 external compute).
+A ThingWeave (`0.6.0`) client integration for cross-vendor electrical compatibility, regional BOM sourcing and local part substitutions. It includes three skills for feasibility research, design-stage guidance, and project handoff (including Topology 1 external compute).
 
 ## Quick install (CLI)
 

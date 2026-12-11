@@ -1,6 +1,6 @@
 ---
 name: thingweave-hardware-feasibility
-description: Guide end-to-end hardware feasibility planning in ThingWeave using MCP tools (service_describe, connections_list, project_create/bind, requirements_submit, research_brief_prepare, research_results_submit, build_plan_submit, plan_decision_record, asset_export). Use when starting or advancing a hardware feasibility project, structuring unknown requirements, running focused research, or drafting BOM/assembly plans. 引导在 ThingWeave 中完成端到端硬件可行性规划与方案草案整理。
+description: Check cross-vendor electrical compatibility, plan a region-aware BOM for the shipping country, budget and lead time, and assess local part substitutions for open-source hardware. Formal quoting, parts procurement, manufacturing, payment, and engineering sign-off are out of scope. 核验跨厂商电气兼容，按收货国、预算和交期规划可执行 BOM，评估开源硬件的本地器件替代。
 ---
 
 # ThingWeave Hardware Feasibility & Planning Workflow · 硬件可行性与规划工作流
@@ -8,6 +8,8 @@ description: Guide end-to-end hardware feasibility planning in ThingWeave using 
 Use ThingWeave as a **Hardware Feasibility & Planning Workspace** (`https://thingweave.com/mcp`) to turn a hardware idea into structured requirements, source-backed research, candidate build plans, and owner-only UTF-8 packages.
 
 将 ThingWeave 作为**硬件可行性与规划工作区**，把硬件想法沉淀为结构化需求、带来源的研究结论、候选装配与 BOM 方案以及仅供用户导出的 UTF-8 资料包。
+
+Pass an explicit shipping country, budget and lead time to private `waypath_next`, `build_plan_submit` or `asset_export` for full-BOM reference estimates. 传入收货国、预算和交期估算整单履约。
 
 ## Hard Boundaries · 不可越过的业务边界
 
