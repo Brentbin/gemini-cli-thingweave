@@ -1,6 +1,6 @@
 {
   "name": "thingweave",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Plan hardware feasibility projects across sessions. Save requirements and sourced research, draft BOM/build plans, track Topology 1 external compute experiments, and look up prototype and US FCC guides. Formal quoting, parts procurement, manufacturing, payment, and engineering sign-off are explicitly out of scope.",
   "mcpServers": {
     "thingweave": {
