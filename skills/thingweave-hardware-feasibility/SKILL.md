@@ -79,3 +79,32 @@ Pass `null` explicitly for unknown core fields (`purpose`, `budget`, `quantity`,
    在用户明确做出选择、修改或拒绝决定后，再调用 `plan_decision_record`；严禁代用户做决策。
 3. Call `asset_export` (`{ connection_id, asset_id }`) to generate a UTF-8 package and private owner download URL (requires `export` scope; if HTTP `403 insufficient_scope` is returned, explain that `export` was unchecked on `/authorize` and tell the user how to re-authorize). State clearly that the export is for the user only and is not sent to suppliers.
    调用 `asset_export` 生成 UTF-8 资料包与所有者私有下载地址（需 `export` 范围；若返回 `403 insufficient_scope`，提示用户重新勾选授权）。明确说明导出仅交付给用户本人，不会发送给任何供应商。
+
+### 6. Optional Local Compile Check for Seeed XIAO · 可选：Seeed XIAO 本地试编译
+
+Use `search_dev_boards` and `get_dev_board_spec` to identify candidate models and check their reference specifications.
+用 `search_dev_boards` 和 `get_dev_board_spec` 筛选型号、核对参考规格。
+
+#### Run a local check · 本地快速验证
+
+1. Use the local `@seeed-studio/xiao-assistant` MCP server with `arduino-cli` on `PATH` and the board's Arduino core installed. This local check needs no ThingWeave project, asset, or write grant.
+   使用本地 `@seeed-studio/xiao-assistant` MCP，确认 `PATH` 中有 `arduino-cli` 且已安装目标板卡的 Arduino core。本地试编译无需 ThingWeave 项目、资产或写权限。
+2. Call `compile_sketch` with `board` and one of `code` or an Arduino `exampleId`. Keep the actual success or failure, returned FQBN, visible `Sketch uses` Flash result, and diagnostics.
+   调用 `compile_sketch`，传入 `board` 及 `code` 或 Arduino `exampleId` 二选一。保留实际成败、返回的 FQBN、可见的 `Sketch uses` Flash 指标及诊断。
+3. If the local toolchain is unavailable, continue planning and keep the compile check `not_run`.
+   本地工具链不可用时继续规划，编译验证保留 `not_run`。
+
+#### Optional project record · 可选回流项目
+
+- Persist only when the user authorizes a project update, the host is user-verified, the connection has `compute:write` and project `summary_write`, and there is an existing project `input_asset_id` such as a build plan or research asset.
+  仅在用户授权更新项目、已确认本机、连接具备 `compute:write` 及项目 `summary_write`、且已有项目输入资产 `input_asset_id` 时回流。
+- Call `compute_task_submit` with `connection_id`, `expected_version`, `request_key`, `input_asset_id`, `task_kind: "simulation"`, `executor: "verified_device"`, and `task` (title, objective, environment target, code summary and expected metrics). Include `task.build_plan_ref` when tied to a saved plan.
+  调用 `compute_task_submit` 登记任务，填写连接、最新版本、重试键、输入资产、任务类型、执行主机与任务说明。有对应方案时填写 `task.build_plan_ref`。
+- Call `experiment_result_submit` with the returned `task_id`, the new `record_revision` as `expected_version`, and a distinct `request_key`. Set `outcome` to `completed` or `failed` and supply the result title, summary, environment, actual sketch hash and summary, and next experiment.
+  用返回的 `task_id`、最新 `record_revision` 和独立重试键回流。按真实结果选择 `completed` 或 `failed`，填入运行环境、实际代码摘要与哈希、结果说明及下一步。
+- In `output_metrics`, record `compile_passed`, the FQBN if returned, and `flash_used_bytes` only if the compiler returned a `Sketch uses` line. Use `execution_records` with `kind: "stdout_summary"` for the compiler output. Place returned error lines in `failed_attempts` for failed runs.
+  `output_metrics` 只记录实际编译结果、已返回的 FQBN 与 Flash 指标。用 `execution_records` 保存编译输出，失败时将返回的诊断写入 `failed_attempts`。
+- Use `unknowns` for an unresolved FQBN, unreturned RAM or raw exit code, and physical tests that have yet to run. If there is a matching saved validation test, use its real `asset_id`, `option_id`, `validation_test_id` and `relation` in `build_plan_links`.
+  无法解析的 FQBN、未返回的 RAM 用量和原始退出码，以及尚未执行的上电实测，均写入 `unknowns`。若对应已保存的验收项，在 `build_plan_links` 关联真实方案与测试。
+- Report a local result as compile evidence. Keep board-level validation pending until it runs on hardware.
+  将本地结果作为编译证据。板卡实测仍需在硬件上执行。
