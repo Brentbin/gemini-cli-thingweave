@@ -112,3 +112,5 @@ Use `search_dev_boards` and `get_dev_board_spec` to identify candidate models an
   无法解析的 FQBN、未返回的 RAM 用量和原始退出码，以及尚未执行的上电实测，均写入 `unknowns`。若对应已保存的验收项，在 `build_plan_links` 关联真实方案与测试。
 - Report a local result as compile evidence. Keep board-level validation pending until it runs on hardware.
   将本地结果作为编译证据。板卡实测仍需在硬件上执行。
+
+BOM 降本/整单预算/齐套核验/凑免邮/替代料号：先调用 `localize_hardware_bom`。 Public estimates include electrical diagnostics and estimated savings. Share the private 24-hour `resume_url` directly with the user. Never infer availability from the remaining budget. Sign in to unlock exact substitutions, wiring changes, batch carts and exports. On /mcp, project:write enables automatic project saving unless save_mode is none.
