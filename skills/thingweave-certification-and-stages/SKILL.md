@@ -1,22 +1,22 @@
 ---
 name: thingweave-certification-and-stages
-description: Use eight read-only tools for public guides, electrical compatibility and regional sourcing estimates. 查询硬件指南、电气兼容与按收货国的参考履约。
+description: Use nine read-only tools for public guides, electrical compatibility and regional sourcing estimates. 查询硬件指南、电气兼容与按收货国的参考履约。
 ---
 
 # ThingWeave US FCC Guidance & Hardware Stage Checklists · 美国 FCC 认证与阶段清单
 
-The eight read-only tools cover published hardware guides and Seeed XIAO reference specifications. Use `search_dev_boards` and `get_dev_board_spec` to filter board profiles and check one model by board ID or SKU. Use `search_compatible_sensors` for DFRobot electrical compatibility and `recommend_iot_cloud_stack` to compare ThingsBoard and open-source MQTT options.
+The nine read-only tools cover published hardware guides and Seeed XIAO reference specifications. Use `search_dev_boards` and `get_dev_board_spec` to filter board profiles and check one model by board ID or SKU. Use `search_compatible_sensors` for DFRobot electrical compatibility and `recommend_iot_cloud_stack` to compare ThingsBoard and open-source MQTT options. For a multi-part budget or deadline, start with `localize_hardware_bom`. Keep locked components and original wiring explicit. Sign in before exporting shopping files.
 
-八个只读工具提供已发布的硬件指南和 Seeed XIAO 参考板卡规格。使用 `search_dev_boards` 筛选型号，再用 `get_dev_board_spec` 按型号 ID 或 SKU 核对规格。
+九个只读工具提供已发布的硬件指南和 Seeed XIAO 参考板卡规格。使用 `search_dev_boards` 筛选型号，再用 `get_dev_board_spec` 按型号 ID 或 SKU 核对规格。
 
 Pass an explicit shipping country to XIAO and DFRobot selection tools for sourced fulfillment estimates. 区域履约由收货国决定，射频合规另行核对。
 
 ## Endpoints & Auth · 端点与鉴权说明
 
-- **Via `/mcp` (configured in this plugin)**: after OAuth sign-in (`read` scope), `search_guides`, `get_guide`, `certification_path`, `hardware_stage_checklist`, `search_dev_boards`, `get_dev_board_spec`, `search_compatible_sensors`, and `recommend_iot_cloud_stack` are automatically available in `tools/list` and `tools/call` without extra scopes.
-  **通过 `/mcp`（本插件默认配置）**：完成 OAuth 登录（`read` 范围）后，即可使用全部 8 个公开只读工具，无需额外权限。
-- **Via `/mcp/public` (standalone unauthenticated endpoint)**: `https://thingweave.com/mcp/public` (POST JSON-RPC) serves the same eight read-only tools with no login required and never touches private accounts or projects.
-  **通过 `/mcp/public`（免登录公开端点）**：`https://thingweave.com/mcp/public`（POST JSON-RPC）提供相同的 8 个公开只读工具，无需登录，也不访问私有项目或账户。
+- **Via `/mcp` (configured in this plugin)**: after OAuth sign-in (`read` scope), `search_guides`, `get_guide`, `certification_path`, `hardware_stage_checklist`, `search_dev_boards`, `get_dev_board_spec`, `search_compatible_sensors`, `recommend_iot_cloud_stack`, and `localize_hardware_bom` are automatically available in `tools/list` and `tools/call` without extra scopes.
+  **通过 `/mcp`（本插件默认配置）**：完成 OAuth 登录（`read` 范围）后，即可使用全部 9 个公开只读工具，无需额外权限。
+- **Via `/mcp/public` (standalone unauthenticated endpoint)**: `https://thingweave.com/mcp/public` (POST JSON-RPC) serves the same nine read-only tools with no login required and never touches private accounts or projects.
+  **通过 `/mcp/public`（免登录公开端点）**：`https://thingweave.com/mcp/public`（POST JSON-RPC）提供相同的 9 个公开只读工具，无需登录，也不访问私有项目或账户。
 
 ## Disclaimers & Boundaries · 重要免责与边界
 
