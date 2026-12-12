@@ -9,6 +9,8 @@ Use ThingWeave as a **Hardware Feasibility & Planning Workspace** (`https://thin
 
 将 ThingWeave 作为**硬件可行性与规划工作区**，把硬件想法沉淀为结构化需求、带来源的研究结论、候选装配与 BOM 方案以及仅供用户导出的 UTF-8 资料包。
 
+For regional feasibility of a complete parts list, call `localize_hardware_bom` first. Never infer a complete build from single-item prices. Set `allow_wiring_changes` to `none` and lock the original rows when the firmware or protocol must stay unchanged. Sign in for cart exports.
+
 Pass an explicit shipping country, budget and lead time to private `waypath_next`, `build_plan_submit` or `asset_export` for full-BOM reference estimates. 传入收货国、预算和交期估算整单履约。
 
 ## Hard Boundaries · 不可越过的业务边界

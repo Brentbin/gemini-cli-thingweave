@@ -1,6 +1,6 @@
 {
   "name": "thingweave",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Check cross-vendor electrical compatibility, plan a region-aware BOM for the shipping country, budget and lead time, and assess local part substitutions for open-source hardware. Formal quoting, parts procurement, manufacturing, payment, and engineering sign-off are out of scope.",
   "mcpServers": {
     "thingweave": {
