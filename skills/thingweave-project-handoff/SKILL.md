@@ -3,6 +3,9 @@ name: thingweave-project-handoff
 description: Resume authorized projects and export region-aware BOM assessments with saved context, decisions and source-backed compatibility checks. 跨会话恢复需求、决策与证据，按收货国导出 BOM 参考评估。
 ---
 
+
+Read THINGWEAVE_PROJECT_ID first, then project_id in .thingweave/project.json at the workspace root. If present, call project_bind({ project_id }) and project_get with the returned connection_id. After editing hardware/bom.csv, call localize_hardware_bom with pasted_bom, target_project_id, save_mode="auto" and a new request_key. Otherwise use `connections_list` to find an authorized project. Use `projects_list` with `include_trashed: true` for recovery deadlines. With `project:write`, `project_delete` moves an owned project to Trash and `project_restore` recovers it within 30 days. Permanent deletion requires confirmation in the web workspace or Studio.
+
 # ThingWeave Project Handoff, Checkpoints & Attachments · 项目接续、检查点与附件流程
 
 Use this skill when resuming an existing ThingWeave project in a new chat/agent, saving structured context checkpoints, uploading `.txt` reference files, opening change/issue cases, or recovering from `409` / `403` responses.
